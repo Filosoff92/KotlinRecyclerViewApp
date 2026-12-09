@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="5dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <ImageView
+            android:id="@+id/marsImageView"
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:scaleType="centerCrop"
+            app:srcCompat="@drawable/bg_mars"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/marsTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="Марс"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/marsImageView"
+            app:layout_constraintEnd_toStartOf="@id/marsFavorite"
+            app:layout_constraintTop_toTopOf="@id/marsImageView" />
+
+        <ImageView
+            android:id="@+id/marsFavorite"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:contentDescription="Добавить в избранное"
+            android:src="@android:drawable/btn_star_big_off"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/marsImageView" />
+
+        <ImageView
+            android:id="@+id/moveItemUp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginTop="12dp"
+            android:contentDescription="Переместить вверх"
+            android:tint="@color/design_default_color_error"
+            app:srcCompat="@android:drawable/arrow_up_float"
+            app:layout_constraintStart_toStartOf="@id/marsTextView"
+            app:layout_constraintTop_toBottomOf="@id/marsTextView" />
+
+        <ImageView
+            android:id="@+id/moveItemDown"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="12dp"
+            android:contentDescription="Переместить вниз"
+            android:tint="@color/design_default_color_error"
+            app:srcCompat="@android:drawable/arrow_down_float"
+            app:layout_constraintStart_toEndOf="@id/moveItemUp"
+            app:layout_constraintTop_toTopOf="@id/moveItemUp" />
+
+        <TextView
+            android:id="@+id/marsDescriptionTextView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:padding="8dp"
+            android:text="Марс — четвёртая планета от Солнца, известная как Красная планета."
+            android:textColor="#000000"
+            android:textSize="14sp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/marsImageView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            tools:visibility="visible" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>
